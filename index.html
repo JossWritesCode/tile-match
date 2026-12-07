@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tile Match v1.2</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Tile Match</h1>
+        <section class="score-panel" aria-label="Game status">
+          <div class="stars" aria-label="Star rating">
+            <span class="star active">★</span>
+            <span class="star active">★</span>
+            <span class="star active">★</span>
+          </div>
+
+          <div class="stat"><span class="moves">0</span> Moves</div>
+
+          <div class="stat">
+            <span class="timer">00:00</span>
+          </div>
+
+          <button type="button" class="restart" aria-label="Restart game">
+            ↻ Restart
+          </button>
+        </section>
+      </header>
+
+      <ul class="deck" aria-label="Card deck"></ul>
+    </main>
+
+    <div
+      id="endGameModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      hidden
+    >
+      <div class="modal-content">
+        <button type="button" class="exit" aria-label="Close modal">×</button>
+        <h2 id="modalTitle">You Won!</h2>
+        <p>
+          Completed in <span class="final-moves">0</span> moves with
+          <span class="final-stars">3</span> stars.
+        </p>
+        <p>Time: <span class="final-time">00:00</span></p>
+        <button type="button" class="play-again">Play Again</button>
+      </div>
+    </div>
+
+    <script src="js/game.js"></script>
+  </body>
+</html>
