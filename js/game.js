@@ -78,9 +78,9 @@ function checkWin() {
 function handleCardClick(event) {
   const card = event.currentTarget;
   if (
-    lockBoard ||
-    card.classList.contains("open") ||
-    card.classList.contains("matched")
+      lockBoard ||
+      card.classList.contains("open") ||
+      card.classList.contains("matched")
   ) {
     return;
   }
@@ -91,8 +91,11 @@ function handleCardClick(event) {
   if (openCards.length < 2) return;
 
   moves += 1;
-  movesEl.textContent = String(moves);
-  updateStars();
+  const currentMoves = moves;
+  setTimeout(() => {
+    movesEl.textContent = String(currentMoves);
+    updateStars();
+  }, 200);
 
   const [first, second] = openCards;
   const isMatch = first.dataset.symbol === second.dataset.symbol;
