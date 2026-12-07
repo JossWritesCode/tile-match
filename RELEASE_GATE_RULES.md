@@ -1,33 +1,33 @@
-# TileMatch v1.2 — QA Release Gate Rules
+# TileMatch v1.2 — QA Release Gate Guidelines
 
-## Release Gate Criteria
+## Overview
 
-All automated checks in `tests/release-gate.spec.ts` must satisfy every rule below before the QA Lead can sign off on a **SHIP** decision:
-
-1. **No Hardcoded Sleeps:** Zero `page.waitForTimeout()` calls anywhere in the test suite. Use web-first auto-retrying assertions (`expect(locator)...`).
-2. **No Silent Tests (False Greens):** Every test must contain meaningful DOM or state assertions that fail if the feature breaks.
-3. **Full Test Isolation:** Tests must not share browser pages, `localStorage`, or board state. Each test must pass independently in any order.
-4. **Stability (5/5 Consecutive Passes):** All non-bug tests must pass 5 consecutive times (`npx playwright test --repeat-each=5`) with zero flakiness.
-5. **Speed Budget:** Full suite execution must complete in **under 30 seconds**.
-6. **Product Bug Policy (Automatic BLOCK):** If a test failure is traced to a real defect in application code (`index.html`, `css/style.css`, or `js/game.js`), **do not weaken or skip the test**. Leave the failing test in place, attach Trace Viewer evidence, and mark the release as **BLOCK**.
+Before signing off on a **SHIP** decision, the QA Lead must triage all automated checks in `tests/release-gate.spec.ts`, resolve any test-suite debt, and verify that no unaddressed product defects remain.
 
 ---
 
-## Engineering Handover & Release Decision
+## Release Gate Standards
+
+1. **Meaningful Coverage:** Every test must actively verify user-facing behavior or application state so that a broken feature cannot pass silently.
+2. **Reliable Synchronization:** Tests should wait on observable UI state rather than arbitrary timing assumptions.
+3. **Independence & Repeatability:** Each test must run cleanly in isolation and pass consistently across repeated executions (`--repeat-each=5`) with zero flakiness.
+4. **Execution Speed:** The full release gate suite should complete in **under 30 seconds**.
+5. **Defect Triage Policy:** Separate test-suite issues from application defects. Fix test debt directly, and avoid weakening or skipping tests to mask real product issues. For confirmed application defects, document the root cause with supporting evidence and use your judgment—based on severity and user impact—to decide whether to **SHIP** or **BLOCK** the release.
+---
+
+## Release Decision & Engineering Handover
 
 - **Release Version:** TileMatch v1.2
 - **Decision:** `[ ] SHIP   [ ] BLOCK`
 - **Suite Runtime:** `___ seconds`
 - **Stability Check (5/5 runs):** `___ / 5`
 
-### Test Suite Fixes Applied
+### Test-Suite Debt Resolved
+*(Summarize any test fixes made during triage)*
+- 
 
-- [ ] Removed silent/false-green test by adding assertions
-- [ ] Removed `page.waitForTimeout()` race condition
-- [ ] Eliminated cross-test state pollution (isolated fixtures)
-
-### Confirmed Product Bugs (If BLOCK)
-
+### Blocking Product Defects (If BLOCK)
 - **Failing Test:**
-- **Root Cause (File & Line):**
-- **Trace Viewer Evidence:**
+- **Root Cause (File & Area):**
+- **Evidence (Trace / UI Mode):**
+- **Recommended Fix:**
